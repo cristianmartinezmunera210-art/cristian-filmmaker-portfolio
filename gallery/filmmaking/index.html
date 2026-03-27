@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Filmmaking — Cristian Martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../gallery.css" />
+</head>
+<body>
+
+  <header class="gal-header">
+    <a class="gal-header__back" href="../../index.html#galeria">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      Galería
+    </a>
+    <span class="gal-header__title">Filmmaking</span>
+    <a class="gal-header__home" href="../../index.html">CM</a>
+  </header>
+
+  <div class="gal-hero">
+    <p class="gal-hero__label">Video · Filmmaking</p>
+    <h1 class="gal-hero__title"><em>Film</em><br>making</h1>
+    <p class="gal-hero__count">Proyectos cinematográficos — reemplazar con videos reales</p>
+  </div>
+
+  <!--
+    ═══════════════════════════════════════════════════════
+    INSTRUCCIONES PARA AGREGAR VIDEOS:
+
+    Opción A — YouTube / Vimeo:
+      data-video="https://youtube.com/watch?v=XXXXXXXX"
+      data-type="youtube"   (o "vimeo")
+
+    Opción B — Video local (.mp4):
+      data-video="../../assets/video.mp4"
+      data-type="local"
+
+    La thumbnail (data-thumb) es la imagen de portada.
+    Si no tienes thumbnail, deja el .placeholder-img.
+    ═══════════════════════════════════════════════════════
+  -->
+  <div class="video-grid">
+
+    <!-- VIDEO 01 — Reemplazar data-video con la URL real -->
+    <div class="video-card"
+         data-video="https://www.youtube.com/watch?v=REEMPLAZAR"
+         data-type="youtube"
+         data-title="Proyecto Filmmaking 01">
+      <div class="video-card__thumb">
+        <div class="placeholder-img"></div>
+        <div class="video-card__play-btn">
+          <div class="video-card__play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card__info">
+        <span class="video-card__cat">Filmmaking</span>
+        <p class="video-card__title">Proyecto 01 — Reemplazar</p>
+        <span class="video-card__dur">0:00</span>
+      </div>
+    </div>
+
+    <!-- VIDEO 02 -->
+    <div class="video-card"
+         data-video="https://www.youtube.com/watch?v=REEMPLAZAR"
+         data-type="youtube"
+         data-title="Proyecto Filmmaking 02">
+      <div class="video-card__thumb">
+        <div class="placeholder-img"></div>
+        <div class="video-card__play-btn">
+          <div class="video-card__play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card__info">
+        <span class="video-card__cat">Filmmaking</span>
+        <p class="video-card__title">Proyecto 02 — Reemplazar</p>
+        <span class="video-card__dur">0:00</span>
+      </div>
+    </div>
+
+    <!-- VIDEO 03 -->
+    <div class="video-card"
+         data-video="https://www.youtube.com/watch?v=REEMPLAZAR"
+         data-type="youtube"
+         data-title="Proyecto Filmmaking 03">
+      <div class="video-card__thumb">
+        <div class="placeholder-img"></div>
+        <div class="video-card__play-btn">
+          <div class="video-card__play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card__info">
+        <span class="video-card__cat">Filmmaking</span>
+        <p class="video-card__title">Proyecto 03 — Reemplazar</p>
+        <span class="video-card__dur">0:00</span>
+      </div>
+    </div>
+
+    <!-- VIDEO 04 -->
+    <div class="video-card"
+         data-video="https://www.youtube.com/watch?v=REEMPLAZAR"
+         data-type="youtube"
+         data-title="Proyecto Filmmaking 04">
+      <div class="video-card__thumb">
+        <div class="placeholder-img"></div>
+        <div class="video-card__play-btn">
+          <div class="video-card__play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card__info">
+        <span class="video-card__cat">Filmmaking</span>
+        <p class="video-card__title">Proyecto 04 — Reemplazar</p>
+        <span class="video-card__dur">0:00</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="gal-footer">
+    <p>© <span id="year"></span> Cristian Martinez · <a href="../../index.html" style="color:var(--accent);">Volver al inicio</a></p>
+  </footer>
+
+  <script src="../gallery.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initVideoModal();
+    });
+  </script>
+</body>
+</html>

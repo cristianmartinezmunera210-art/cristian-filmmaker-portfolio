@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tomas de Dron — Cristian Martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../gallery.css" />
+</head>
+<body>
+  <header class="gal-header">
+    <a class="gal-header__back" href="../../index.html#galeria">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      Galería
+    </a>
+    <span class="gal-header__title">Tomas de Dron</span>
+    <a class="gal-header__home" href="../../index.html">CM</a>
+  </header>
+
+  <div class="gal-hero">
+    <p class="gal-hero__label">Video · DJI Air 3S</p>
+    <h1 class="gal-hero__title"><em>Tomas</em><br>de Dron</h1>
+    <p class="gal-hero__count">Perspectivas aéreas con DJI Air 3S</p>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-card" data-video="../../portafolio/Dron/Dron 1.mp4" data-type="local" data-title="Toma Aérea 01">
+      <div class="video-card__thumb"><img src="../thumbs/dron1.jpg" alt="Dron" style="width:100%;height:100%;object-fit:cover;"><div class="video-card__play-btn"><div class="video-card__play-icon">▶</div></div></div>
+      <div class="video-card__info"><span class="video-card__cat">DJI Air 3S · Aéreo</span><p class="video-card__title">Toma Aérea 01</p></div>
+    </div>
+    <div class="video-card" data-video="../../portafolio/Dron/Dron 2.mp4" data-type="local" data-title="Toma Aérea 02">
+      <div class="video-card__thumb"><img src="../thumbs/dron2.jpg" alt="Dron" style="width:100%;height:100%;object-fit:cover;"><div class="video-card__play-btn"><div class="video-card__play-icon">▶</div></div></div>
+      <div class="video-card__info"><span class="video-card__cat">DJI Air 3S · Aéreo</span><p class="video-card__title">Toma Aérea 02</p></div>
+    </div>
+    <div class="video-card" data-video="../../portafolio/Dron/Dron 8.mp4" data-type="local" data-title="Toma Aérea 03">
+      <div class="video-card__thumb"><img src="../thumbs/dron8.jpg" alt="Dron" style="width:100%;height:100%;object-fit:cover;"><div class="video-card__play-btn"><div class="video-card__play-icon">▶</div></div></div>
+      <div class="video-card__info"><span class="video-card__cat">DJI Air 3S · Aéreo</span><p class="video-card__title">Toma Aérea 03</p></div>
+    </div>
+    <div class="video-card" data-video="../../portafolio/Dron/Dron 17.mp4" data-type="local" data-title="Toma Aérea 04">
+      <div class="video-card__thumb"><img src="../thumbs/dron17.jpg" alt="Dron" style="width:100%;height:100%;object-fit:cover;"><div class="video-card__play-btn"><div class="video-card__play-icon">▶</div></div></div>
+      <div class="video-card__info"><span class="video-card__cat">DJI Air 3S · Aéreo</span><p class="video-card__title">Toma Aérea 04</p></div>
+    </div>
+  </div>
+
+  <footer class="gal-footer">
+    <p>© <span id="year"></span> Cristian Martinez · <a href="../../index.html" style="color:var(--accent);">Volver al inicio</a></p>
+  </footer>
+  <script src="../gallery.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { initVideoModal(); });</script>
+</body>
+</html>

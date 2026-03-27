@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gastronomía — Cristian Martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../gallery.css" />
+</head>
+<body>
+  <header class="gal-header">
+    <a class="gal-header__back" href="../../index.html#galeria">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      Galería
+    </a>
+    <span class="gal-header__title">Gastronomía</span>
+    <a class="gal-header__home" href="../../index.html">CM</a>
+  </header>
+
+  <div class="gal-hero">
+    <p class="gal-hero__label">Fotografía · Gastronomía</p>
+    <h1 class="gal-hero__title"><em>Gastro</em><br>nomía</h1>
+    <p class="gal-hero__count">Bavaria · Grupo M · Havana Restaurant · Be Happy</p>
+  </div>
+
+  <!-- COMIDA -->
+  <div class="gal-section">
+    <p class="gal-section__label">Categoría</p>
+    <h2 class="gal-section__title">Comida</h2>
+  </div>
+  <div class="photo-grid">
+    <!-- Bavaria -->
+    <div class="photo-item" data-caption="Bavaria"><img src="../../portafolio/Gastronomia/Bavaria/_DSC6756.jpg" alt="Bavaria" loading="lazy"></div>
+    <div class="photo-item" data-caption="Bavaria"><img src="../../portafolio/Gastronomia/Bavaria/_DSC6862.jpg" alt="Bavaria" loading="lazy"></div>
+    <div class="photo-item" data-caption="Bavaria"><img src="../../portafolio/Gastronomia/Bavaria/_DSC6877.jpg" alt="Bavaria" loading="lazy"></div>
+    <div class="photo-item" data-caption="Bavaria"><img src="../../portafolio/Gastronomia/Bavaria/_DSC6935.jpg" alt="Bavaria" loading="lazy"></div>
+    <!-- Grupo M -->
+    <div class="photo-item" data-caption="Grupo M"><img src="../../portafolio/Gastronomia/Grupo M/_DSC1777.jpg" alt="Grupo M" loading="lazy"></div>
+    <div class="photo-item" data-caption="Grupo M"><img src="../../portafolio/Gastronomia/Grupo M/_DSC1780.jpg" alt="Grupo M" loading="lazy"></div>
+    <div class="photo-item" data-caption="Grupo M"><img src="../../portafolio/Gastronomia/Grupo M/_DSC1785.jpg" alt="Grupo M" loading="lazy"></div>
+    <div class="photo-item" data-caption="Grupo M"><img src="../../portafolio/Gastronomia/Grupo M/_DSC9860.jpg" alt="Grupo M" loading="lazy"></div>
+  </div>
+
+  <!-- CÓCTELES -->
+  <div class="gal-section">
+    <p class="gal-section__label">Categoría</p>
+    <h2 class="gal-section__title">Cócteles</h2>
+  </div>
+  <div class="photo-grid">
+    <!-- Havana Restaurant -->
+    <div class="photo-item" data-caption="Havana Restaurant"><img src="../../portafolio/Gastronomia/Havana Restaurant/_DSC9820.jpg" alt="Havana Restaurant" loading="lazy"></div>
+    <div class="photo-item" data-caption="Havana Restaurant"><img src="../../portafolio/Gastronomia/Havana Restaurant/_DSC9849.jpg" alt="Havana Restaurant" loading="lazy"></div>
+    <div class="photo-item" data-caption="Havana Restaurant"><img src="../../portafolio/Gastronomia/Havana Restaurant/_DSC9873.jpg" alt="Havana Restaurant" loading="lazy"></div>
+    <div class="photo-item" data-caption="Havana Restaurant"><img src="../../portafolio/Gastronomia/Havana Restaurant/_DSC9876.jpg" alt="Havana Restaurant" loading="lazy"></div>
+    <div class="photo-item" data-caption="Havana Restaurant"><img src="../../portafolio/Gastronomia/Havana Restaurant/_DSC9905.jpg" alt="Havana Restaurant" loading="lazy"></div>
+    <div class="photo-item" data-caption="Havana Restaurant"><img src="../../portafolio/Gastronomia/Havana Restaurant/_DSC9952.jpg" alt="Havana Restaurant" loading="lazy"></div>
+  </div>
+
+  <!-- CASA DE DULCES -->
+  <div class="gal-section">
+    <p class="gal-section__label">Categoría</p>
+    <h2 class="gal-section__title">Casa de Dulces</h2>
+  </div>
+  <div class="photo-grid">
+    <!-- Be Happy -->
+    <div class="photo-item" data-caption="Be Happy"><img src="../../portafolio/Gastronomia/Be Happy/_DSC2108.jpg" alt="Be Happy" loading="lazy"></div>
+    <div class="photo-item" data-caption="Be Happy"><img src="../../portafolio/Gastronomia/Be Happy/_DSC2118.jpg" alt="Be Happy" loading="lazy"></div>
+    <div class="photo-item" data-caption="Be Happy"><img src="../../portafolio/Gastronomia/Be Happy/_DSC2127.jpg" alt="Be Happy" loading="lazy"></div>
+    <div class="photo-item" data-caption="Be Happy"><img src="../../portafolio/Gastronomia/Be Happy/_DSC2156.jpg" alt="Be Happy" loading="lazy"></div>
+    <div class="photo-item" data-caption="Be Happy"><img src="../../portafolio/Gastronomia/Be Happy/_DSC2157.jpg" alt="Be Happy" loading="lazy"></div>
+    <div class="photo-item" data-caption="Be Happy"><img src="../../portafolio/Gastronomia/Be Happy/_DSC2159.jpg" alt="Be Happy" loading="lazy"></div>
+  </div>
+
+  <footer class="gal-footer">
+    <p>© <span id="year"></span> Cristian Martinez · <a href="../../index.html" style="color:var(--accent);">Volver al inicio</a></p>
+  </footer>
+  <script src="../gallery.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { initLightbox(); });</script>
+</body>
+</html>

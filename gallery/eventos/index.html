@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cubrimiento de Eventos — Cristian Martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../gallery.css" />
+</head>
+<body>
+  <header class="gal-header">
+    <a class="gal-header__back" href="../../index.html#galeria">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      Galería
+    </a>
+    <span class="gal-header__title">Cubrimiento de Eventos</span>
+    <a class="gal-header__home" href="../../index.html">CM</a>
+  </header>
+
+  <div class="gal-hero">
+    <p class="gal-hero__label">Video · Eventos</p>
+    <h1 class="gal-hero__title"><em>Cubrimiento</em><br>de Eventos</h1>
+    <p class="gal-hero__count">Juan Valdez · One Cheez · Eventos corporativos</p>
+  </div>
+
+  <div class="video-grid">
+    <div class="video-card" data-video="../../portafolio/Cubrimiento de eventos/Inauguración Juan Valdez.MP4" data-type="local" data-title="Inauguración Juan Valdez">
+      <div class="video-card__thumb"><img src="../thumbs/juan-valdez.jpg" alt="Juan Valdez" style="width:100%;height:100%;object-fit:cover;"><div class="video-card__play-btn"><div class="video-card__play-icon">▶</div></div></div>
+      <div class="video-card__info"><span class="video-card__cat">Inauguración</span><p class="video-card__title">Juan Valdez</p></div>
+    </div>
+    <div class="video-card" data-video="../../portafolio/Cubrimiento de eventos/One Cheez ramblas_2.mp4" data-type="local" data-title="One Cheez — Ramblas">
+      <div class="video-card__thumb"><img src="../thumbs/one-cheez.jpg" alt="One Cheez" style="width:100%;height:100%;object-fit:cover;"><div class="video-card__play-btn"><div class="video-card__play-icon">▶</div></div></div>
+      <div class="video-card__info"><span class="video-card__cat">Evento</span><p class="video-card__title">One Cheez Ramblas</p></div>
+    </div>
+    <div class="video-card" data-video="../../portafolio/Cubrimiento de eventos/Video 4.mp4" data-type="local" data-title="Evento corporativo">
+      <div class="video-card__thumb"><img src="../thumbs/evento3.jpg" alt="Evento" style="width:100%;height:100%;object-fit:cover;"><div class="video-card__play-btn"><div class="video-card__play-icon">▶</div></div></div>
+      <div class="video-card__info"><span class="video-card__cat">Evento corporativo</span><p class="video-card__title">Evento 03</p></div>
+    </div>
+  </div>
+
+  <footer class="gal-footer">
+    <p>© <span id="year"></span> Cristian Martinez · <a href="../../index.html" style="color:var(--accent);">Volver al inicio</a></p>
+  </footer>
+  <script src="../gallery.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { initVideoModal(); });</script>
+</body>
+</html>

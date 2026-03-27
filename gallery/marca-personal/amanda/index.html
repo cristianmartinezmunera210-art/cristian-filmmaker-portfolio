@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amanda Dermatologa — Marca Personal — Cristian Martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../gallery.css" />
+</head>
+<body>
+  <header class="gal-header">
+    <a class="gal-header__back" href="../">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      Marca Personal
+    </a>
+    <span class="gal-header__title">Amanda Dermatologa</span>
+    <a class="gal-header__home" href="../../../index.html">CM</a>
+  </header>
+
+  <div class="gal-hero">
+    <p class="gal-hero__label">Fotografía · Marca Personal</p>
+    <h1 class="gal-hero__title"><em>Amanda</em><br>Dermatologa</h1>
+    <p class="gal-hero__count">5 fotografías</p>
+  </div>
+
+  <div class="photo-masonry">
+    <div class="photo-item reveal" data-src="../../../Portafolio/Marca Personal/Amanda Dermatologa/_DSC8292.jpg" data-caption="Amanda Dermatologa">
+      <img src="../../thumbs/amanda-cover.jpg" alt="Amanda Dermatologa" loading="lazy">
+    </div>
+    <div class="photo-item reveal" data-src="../../../Portafolio/Marca Personal/Amanda Dermatologa/_DSC8328.jpg" data-caption="Amanda Dermatologa">
+      <img src="../../thumbs/amanda2.jpg" alt="Amanda Dermatologa" loading="lazy">
+    </div>
+    <div class="photo-item reveal" data-src="../../../Portafolio/Marca Personal/Amanda Dermatologa/_DSC8335.jpg" data-caption="Amanda Dermatologa">
+      <img src="../../thumbs/amanda3.jpg" alt="Amanda Dermatologa" loading="lazy">
+    </div>
+    <div class="photo-item reveal" data-src="../../../Portafolio/Marca Personal/Amanda Dermatologa/_DSC8428.jpg" data-caption="Amanda Dermatologa">
+      <img src="../../thumbs/amanda4.jpg" alt="Amanda Dermatologa" loading="lazy">
+    </div>
+    <div class="photo-item reveal" data-src="../../../Portafolio/Marca Personal/Amanda Dermatologa/_DSC8449.jpg" data-caption="Amanda Dermatologa">
+      <img src="../../thumbs/amanda5.jpg" alt="Amanda Dermatologa" loading="lazy">
+    </div>
+  </div>
+
+  <footer class="gal-footer">
+    <p>© <span id="year"></span> Cristian Martinez · <a href="../../../index.html" style="color:var(--accent);">Volver al inicio</a></p>
+  </footer>
+  <script src="../../gallery.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { initLightbox(); initReveal(); initYear(); });</script>
+</body>
+</html>

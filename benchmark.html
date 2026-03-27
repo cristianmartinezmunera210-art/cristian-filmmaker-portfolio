@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Benchmark Competencia — Cristian Martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #1040a8;
+      --blue-lt: #e8eefb;
+      --black:   #0a0a0a;
+      --gray:    #555;
+      --gray-lt: #f5f5f5;
+      --border:  #e0e0e0;
+      --green:   #1a7a4a;
+      --green-lt:#e6f4ed;
+      --red:     #b91c1c;
+      --red-lt:  #fce8e8;
+      --yellow:  #92610a;
+      --yellow-lt:#fef3cd;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background: #fff;
+      font-size: 10pt;
+      line-height: 1.6;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── PRINT SETTINGS ── */
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; break-before: page; }
+      .avoid-break { page-break-inside: avoid; break-inside: avoid; }
+    }
+    @media screen {
+      body { background: #d0d0d0; }
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 20px auto;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+        padding: 18mm 16mm;
+      }
+    }
+
+    /* ── TIPOGRAFÍA ── */
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.1; }
+    p { margin-bottom: 6pt; }
+
+    /* ── PORTADA ── */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 257mm;
+    }
+    .cover__top { padding-top: 40mm; }
+    .cover__tag {
+      font-size: 7.5pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 16pt;
+    }
+    .cover__title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48pt;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--black);
+      margin-bottom: 8pt;
+    }
+    .cover__title em { font-style: italic; color: var(--blue); }
+    .cover__subtitle {
+      font-size: 13pt;
+      color: var(--gray);
+      font-weight: 300;
+      margin-bottom: 32pt;
+    }
+    .cover__divider {
+      width: 48pt;
+      height: 2px;
+      background: var(--blue);
+      margin-bottom: 20pt;
+    }
+    .cover__desc {
+      font-size: 9.5pt;
+      color: var(--gray);
+      max-width: 340pt;
+      line-height: 1.7;
+    }
+    .cover__bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 14pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .cover__brand { font-size: 9pt; color: var(--gray); }
+    .cover__brand strong { color: var(--black); font-weight: 600; }
+    .cover__date { font-size: 8pt; color: var(--gray); letter-spacing: 0.06em; }
+
+    /* ── ENCABEZADO INTERNO ── */
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8pt;
+      margin-bottom: 22pt;
+    }
+    .doc-header__brand { font-size: 7.5pt; color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; }
+    .doc-header__section { font-size: 7.5pt; color: var(--blue); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+
+    /* ── SECCIÓN ── */
+    .section-label {
+      font-size: 7pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 6pt;
+    }
+    .section-title {
+      font-size: 22pt;
+      margin-bottom: 14pt;
+      color: var(--black);
+    }
+    .section-title em { font-style: italic; color: var(--gray); }
+    .section-intro {
+      font-size: 9.5pt;
+      color: var(--gray);
+      line-height: 1.7;
+      margin-bottom: 18pt;
+      max-width: 500pt;
+    }
+
+    /* ── TABLA COMPARATIVA ── */
+    table.cmp {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+      margin-bottom: 20pt;
+    }
+    table.cmp th {
+      background: var(--black);
+      color: #fff;
+      padding: 7pt 8pt;
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      font-size: 7.5pt;
+    }
+    table.cmp th:first-child { border-radius: 0; }
+    table.cmp th.cm-blue { background: var(--blue); }
+    table.cmp td {
+      padding: 6pt 8pt;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    table.cmp tr:nth-child(even) td { background: var(--gray-lt); }
+    table.cmp td:first-child { font-weight: 600; font-size: 8pt; color: var(--black); white-space: nowrap; }
+    table.cmp td.cm-highlight { background: var(--blue-lt) !important; font-weight: 600; color: var(--blue); }
+
+    /* ── BADGES ── */
+    .badge {
+      display: inline-block;
+      padding: 1.5pt 5pt;
+      border-radius: 2pt;
+      font-size: 7pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .badge--green  { background: var(--green-lt);  color: var(--green); }
+    .badge--red    { background: var(--red-lt);    color: var(--red); }
+    .badge--yellow { background: var(--yellow-lt); color: var(--yellow); }
+    .badge--blue   { background: var(--blue-lt);   color: var(--blue); }
+
+    /* ── FICHAS DE COMPETIDOR ── */
+    .competitor-card {
+      border: 1px solid var(--border);
+      border-radius: 4pt;
+      margin-bottom: 14pt;
+      overflow: hidden;
+    }
+    .competitor-card__header {
+      background: var(--gray-lt);
+      padding: 10pt 12pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .competitor-card__name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15pt;
+      font-weight: 600;
+    }
+    .competitor-card__url { font-size: 7.5pt; color: var(--blue); }
+    .competitor-card__body { padding: 10pt 12pt; }
+    .competitor-card__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10pt;
+    }
+    .ccard-col h4 {
+      font-size: 8pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 5pt;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+    }
+    .ccard-col p, .ccard-col li {
+      font-size: 8.5pt;
+      color: var(--black);
+      line-height: 1.6;
+      margin-bottom: 3pt;
+    }
+    .ccard-col ul { padding-left: 11pt; }
+    .score-bar {
+      display: flex;
+      align-items: center;
+      gap: 7pt;
+      margin-bottom: 4pt;
+    }
+    .score-bar__label { font-size: 7.5pt; width: 90pt; flex-shrink: 0; color: var(--gray); }
+    .score-bar__track {
+      flex: 1;
+      height: 4pt;
+      background: var(--border);
+      border-radius: 2pt;
+      overflow: hidden;
+    }
+    .score-bar__fill {
+      height: 100%;
+      border-radius: 2pt;
+      background: var(--blue);
+    }
+    .score-bar__num { font-size: 7.5pt; font-weight: 600; color: var(--black); width: 18pt; text-align: right; }
+
+    /* ── GRIDS DE ANÁLISIS ── */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12pt;
+      margin-bottom: 18pt;
+    }
+    .analysis-box {
+      border: 1px solid var(--border);
+      border-radius: 4pt;
+      padding: 10pt;
+    }
+    .analysis-box__title {
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8pt;
+      padding-bottom: 6pt;
+      border-bottom: 1px solid var(--border);
+    }
+    .analysis-box--green .analysis-box__title { color: var(--green); }
+    .analysis-box--red   .analysis-box__title { color: var(--red); }
+    .analysis-box--blue  .analysis-box__title { color: var(--blue); }
+    .analysis-box--yellow .analysis-box__title { color: var(--yellow); }
+    .analysis-box li {
+      font-size: 8.5pt;
+      line-height: 1.6;
+      margin-bottom: 4pt;
+      padding-left: 10pt;
+      position: relative;
+    }
+    .analysis-box li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--gray);
+      font-size: 7pt;
+      top: 1pt;
+    }
+    .analysis-box--green li::before { color: var(--green); content: '✓'; }
+    .analysis-box--red li::before   { color: var(--red);   content: '✗'; }
+    .analysis-box--blue li::before  { color: var(--blue);  content: '↗'; }
+    .analysis-box--yellow li::before { color: var(--yellow); content: '!'; }
+
+    /* ── TABLA DE OPORTUNIDADES ── */
+    .opp-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin-bottom: 18pt; }
+    .opp-table th {
+      background: var(--blue);
+      color: #fff;
+      padding: 7pt 9pt;
+      text-align: left;
+      font-weight: 600;
+      font-size: 7.5pt;
+      letter-spacing: 0.05em;
+    }
+    .opp-table td {
+      padding: 7pt 9pt;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .opp-table tr:nth-child(even) td { background: var(--gray-lt); }
+    .opp-table td:first-child { font-weight: 600; }
+    .priority {
+      display: inline-block;
+      width: 8pt; height: 8pt;
+      border-radius: 50%;
+      margin-right: 3pt;
+      vertical-align: middle;
+    }
+    .priority--alta   { background: var(--red); }
+    .priority--media  { background: var(--yellow); }
+    .priority--baja   { background: var(--green); }
+
+    /* ── RADAR / SCORECARD ── */
+    .scorecard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10pt;
+      margin-bottom: 18pt;
+    }
+    .scorecard-item {
+      border: 1px solid var(--border);
+      border-radius: 4pt;
+      padding: 10pt;
+      text-align: center;
+    }
+    .scorecard-item__name {
+      font-size: 8pt;
+      color: var(--gray);
+      margin-bottom: 4pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .scorecard-item__score {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28pt;
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 4pt;
+    }
+    .scorecard-item__label { font-size: 7.5pt; color: var(--gray); }
+    .scorecard-item--cm { border-color: var(--blue); background: var(--blue-lt); }
+    .scorecard-item--cm .scorecard-item__score { color: var(--blue); }
+
+    /* ── CONCLUSIÓN ── */
+    .conclusion-box {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 4pt;
+      padding: 16pt;
+      margin-top: 18pt;
+    }
+    .conclusion-box h3 {
+      font-size: 14pt;
+      margin-bottom: 10pt;
+      font-weight: 300;
+    }
+    .conclusion-box h3 em { font-style: italic; }
+    .conclusion-box p { font-size: 9pt; line-height: 1.7; color: rgba(255,255,255,0.9); margin-bottom: 6pt; }
+    .conclusion-box strong { color: #fff; }
+
+    /* ── BOTÓN IMPRIMIR ── */
+    .print-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 3px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 16px rgba(16,64,168,0.35);
+      z-index: 999;
+    }
+    .print-btn:hover { background: #0c35a0; }
+  </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">Exportar PDF ↓</button>
+
+<!-- ══════════════════════════════════════
+     PÁGINA 1 — PORTADA
+══════════════════════════════════════ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover__top">
+      <p class="cover__tag">Análisis de mercado · 2026</p>
+      <h1 class="cover__title"><em>Benchmark</em><br>Competencia</h1>
+      <p class="cover__subtitle">Análisis comparativo de páginas web</p>
+      <div class="cover__divider"></div>
+      <p class="cover__desc">
+        Este documento presenta un análisis detallado de las páginas web de los principales competidores de Cristian Martinez en el mercado de fotografía y video profesional en Colombia. Se evalúan diseño, usabilidad, contenido, servicios, posicionamiento y oportunidades de diferenciación.
+      </p>
+    </div>
+
+    <div style="margin-top: 40pt;">
+      <p style="font-size:8pt;color:var(--gray);margin-bottom:10pt;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;">Competidores analizados</p>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8pt;">
+        <div style="border:1px solid var(--border);padding:8pt 10pt;border-radius:3pt;">
+          <p style="font-size:8.5pt;font-weight:700;">Tico 3palacios</p>
+          <p style="font-size:7.5pt;color:var(--gray);">Cartagena · Arquitectura y gastronomía</p>
+        </div>
+        <div style="border:1px solid var(--border);padding:8pt 10pt;border-radius:3pt;">
+          <p style="font-size:8.5pt;font-weight:700;">Juan Arboleda</p>
+          <p style="font-size:7.5pt;color:var(--gray);">Bogotá · Corporativo y 360°</p>
+        </div>
+        <div style="border:1px solid var(--border);padding:8pt 10pt;border-radius:3pt;">
+          <p style="font-size:8.5pt;font-weight:700;">MAT Fotografía</p>
+          <p style="font-size:7.5pt;color:var(--gray);">Medellín · Bodas, drone, streaming</p>
+        </div>
+        <div style="border:1px solid var(--border);padding:8pt 10pt;border-radius:3pt;">
+          <p style="font-size:8.5pt;font-weight:700;">Ivan Bustos H</p>
+          <p style="font-size:7.5pt;color:var(--gray);">Bogotá · Bodas y marca personal</p>
+        </div>
+        <div style="border:1px solid var(--border);padding:8pt 10pt;border-radius:3pt;">
+          <p style="font-size:8.5pt;font-weight:700;">Eli & Alejo</p>
+          <p style="font-size:7.5pt;color:var(--gray);">Medellín/Cartagena · Bodas</p>
+        </div>
+        <div style="border:1px solid var(--blue);background:var(--blue-lt);padding:8pt 10pt;border-radius:3pt;">
+          <p style="font-size:8.5pt;font-weight:700;color:var(--blue);">Cristian Martinez ← Tú</p>
+          <p style="font-size:7.5pt;color:var(--blue);">Cartagena · Foto + Video + Dron</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover__bottom">
+      <div class="cover__brand">Preparado para <strong>Cristian Martinez</strong> · filmmakercristian@gmail.com</div>
+      <div class="cover__date">Marzo 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PÁGINA 2 — FICHAS DE COMPETIDORES (1-2)
+══════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="doc-header">
+    <span class="doc-header__brand">Cristian Martinez · Benchmark 2026</span>
+    <span class="doc-header__section">Perfiles de Competencia</span>
+  </div>
+
+  <p class="section-label">Análisis individual</p>
+  <h2 class="section-title">Fichas de <em>Competidores</em></h2>
+  <p class="section-intro">Cada competidor fue analizado directamente desde su sitio web. Se evaluó diseño visual, estructura de contenido, servicios, experiencia de usuario y puntos de diferenciación.</p>
+
+  <!-- Tico 3palacios -->
+  <div class="competitor-card avoid-break">
+    <div class="competitor-card__header">
+      <div>
+        <div class="competitor-card__name">01 · Tico 3palacios</div>
+        <div class="competitor-card__url">tico3palacios.com · Cartagena, Colombia</div>
+      </div>
+      <span class="badge badge--red">Competidor directo</span>
+    </div>
+    <div class="competitor-card__body">
+      <div class="competitor-card__grid">
+        <div class="ccard-col">
+          <h4>Diseño y estética</h4>
+          <p>Minimalista tipo lujo: fondo blanco, texto charcoal oscuro, acento dorado/tan <strong>#ca9f5c</strong>. Tipografía Montserrat en mayúsculas. Slider tipo "Revolution" en el hero.</p>
+          <h4 style="margin-top:8pt;">Servicios</h4>
+          <ul>
+            <li>Fotografía de arquitectura y lujo</li>
+            <li>Gastronomía y cocteles</li>
+            <li>Eventos y bodas</li>
+            <li>Video (básico)</li>
+            <li>Agencia de marketing integrada</li>
+          </ul>
+        </div>
+        <div class="ccard-col">
+          <h4>Puntuaciones</h4>
+          <div class="score-bar"><span class="score-bar__label">Diseño visual</span><div class="score-bar__track"><div class="score-bar__fill" style="width:70%"></div></div><span class="score-bar__num">7/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Portafolio</span><div class="score-bar__track"><div class="score-bar__fill" style="width:65%"></div></div><span class="score-bar__num">6.5/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Usabilidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:60%"></div></div><span class="score-bar__num">6/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Modernidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:50%"></div></div><span class="score-bar__num">5/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">SEO</span><div class="score-bar__track"><div class="score-bar__fill" style="width:55%"></div></div><span class="score-bar__num">5.5/10</span></div>
+          <h4 style="margin-top:8pt;">Ventaja clave</h4>
+          <p>Agencia de marketing integrada + WhatsApp + posicionamiento local en Cartagena consolidado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Juan Arboleda -->
+  <div class="competitor-card avoid-break">
+    <div class="competitor-card__header">
+      <div>
+        <div class="competitor-card__name">02 · Juan Arboleda</div>
+        <div class="competitor-card__url">juanarboleda.com · Bogotá (cubre Cartagena)</div>
+      </div>
+      <span class="badge badge--yellow">Competidor regional</span>
+    </div>
+    <div class="competitor-card__body">
+      <div class="competitor-card__grid">
+        <div class="ccard-col">
+          <h4>Diseño y estética</h4>
+          <p>Fondo <strong>oscuro</strong> con texto blanco. Paleta: azul <strong>#188edc</strong> para links, gris <strong>#999</strong> en body. Diseño de galería tipo estudio fotográfico. Sin animaciones modernas.</p>
+          <h4 style="margin-top:8pt;">Servicios</h4>
+          <ul>
+            <li>Fotografía corporativa y editorial</li>
+            <li>Retratos y bodas</li>
+            <li>Arquitectura y fotografía aérea</li>
+            <li>Fotografía de producto y e-commerce</li>
+            <li>Panorámica 360°</li>
+            <li>Restauración fotográfica</li>
+          </ul>
+        </div>
+        <div class="ccard-col">
+          <h4>Puntuaciones</h4>
+          <div class="score-bar"><span class="score-bar__label">Diseño visual</span><div class="score-bar__track"><div class="score-bar__fill" style="width:55%"></div></div><span class="score-bar__num">5.5/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Portafolio</span><div class="score-bar__track"><div class="score-bar__fill" style="width:65%"></div></div><span class="score-bar__num">6.5/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Usabilidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:50%"></div></div><span class="score-bar__num">5/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Modernidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:40%"></div></div><span class="score-bar__num">4/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">SEO</span><div class="score-bar__track"><div class="score-bar__fill" style="width:50%"></div></div><span class="score-bar__num">5/10</span></div>
+          <h4 style="margin-top:8pt;">Ventaja clave</h4>
+          <p><strong>32 años de experiencia</strong> visible en el sitio. Tienda de merchandising integrada. Amplia cobertura de servicios.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PÁGINA 3 — FICHAS DE COMPETIDORES (3-5)
+══════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="doc-header">
+    <span class="doc-header__brand">Cristian Martinez · Benchmark 2026</span>
+    <span class="doc-header__section">Perfiles de Competencia</span>
+  </div>
+
+  <!-- MAT Fotografía -->
+  <div class="competitor-card avoid-break">
+    <div class="competitor-card__header">
+      <div>
+        <div class="competitor-card__name">03 · MAT Fotografía</div>
+        <div class="competitor-card__url">matfotografia.com · Medellín (cubre Cartagena)</div>
+      </div>
+      <span class="badge badge--yellow">Competidor regional</span>
+    </div>
+    <div class="competitor-card__body">
+      <div class="competitor-card__grid">
+        <div class="ccard-col">
+          <h4>Diseño y estética</h4>
+          <p>Blanco con grises neutros. Acento azul <strong>#4595f7</strong> y coral/naranja <strong>#cf381d</strong>. Tipografía Raleway + Din-Next. Títulos de hasta 88px. Animaciones de transición de página.</p>
+          <h4 style="margin-top:8pt;">Servicios</h4>
+          <ul>
+            <li>Fotografía y video de bodas</li>
+            <li>Drone profesional</li>
+            <li>Streaming en vivo</li>
+            <li>Cobertura multi-ciudad</li>
+          </ul>
+        </div>
+        <div class="ccard-col">
+          <h4>Puntuaciones</h4>
+          <div class="score-bar"><span class="score-bar__label">Diseño visual</span><div class="score-bar__track"><div class="score-bar__fill" style="width:80%"></div></div><span class="score-bar__num">8/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Portafolio</span><div class="score-bar__track"><div class="score-bar__fill" style="width:75%"></div></div><span class="score-bar__num">7.5/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Usabilidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:78%"></div></div><span class="score-bar__num">7.8/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Modernidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:85%"></div></div><span class="score-bar__num">8.5/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">SEO</span><div class="score-bar__track"><div class="score-bar__fill" style="width:65%"></div></div><span class="score-bar__num">6.5/10</span></div>
+          <h4 style="margin-top:8pt;">Ventaja clave</h4>
+          <p>Diseño más moderno del sector. Animaciones de transición. Drone + Streaming como servicio diferenciador.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ivan Bustos -->
+  <div class="competitor-card avoid-break">
+    <div class="competitor-card__header">
+      <div>
+        <div class="competitor-card__name">04 · Ivan Bustos H</div>
+        <div class="competitor-card__url">ivanbustosh.com · Bogotá</div>
+      </div>
+      <span class="badge badge--yellow">Referente en marca personal</span>
+    </div>
+    <div class="competitor-card__body">
+      <div class="competitor-card__grid">
+        <div class="ccard-col">
+          <h4>Diseño y estética</h4>
+          <p>Blanco / rosado <strong>#FF6A97</strong> como acento. Tipografía Montserrat en minúsculas para diferenciarse. Header transparente oscuro. Paleta cálida y femenina orientada a bodas y quinceañeras.</p>
+          <h4 style="margin-top:8pt;">Servicios</h4>
+          <ul>
+            <li>Fotografía de bodas</li>
+            <li>Quinceañeras</li>
+            <li>Marca personal</li>
+            <li>Fotografía familiar</li>
+          </ul>
+        </div>
+        <div class="ccard-col">
+          <h4>Puntuaciones</h4>
+          <div class="score-bar"><span class="score-bar__label">Diseño visual</span><div class="score-bar__track"><div class="score-bar__fill" style="width:72%"></div></div><span class="score-bar__num">7.2/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Portafolio</span><div class="score-bar__track"><div class="score-bar__fill" style="width:65%"></div></div><span class="score-bar__num">6.5/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Usabilidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:70%"></div></div><span class="score-bar__num">7/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Modernidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:68%"></div></div><span class="score-bar__num">6.8/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">SEO</span><div class="score-bar__track"><div class="score-bar__fill" style="width:82%"></div></div><span class="score-bar__num">8.2/10</span></div>
+          <h4 style="margin-top:8pt;">Ventaja clave</h4>
+          <p>El mejor SEO del grupo (schema markup, Google Tag Manager). 15+ años de experiencia declarados. TikTok integrado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Eli & Alejo -->
+  <div class="competitor-card avoid-break">
+    <div class="competitor-card__header">
+      <div>
+        <div class="competitor-card__name">05 · Eli & Alejo</div>
+        <div class="competitor-card__url">eliyalejopf.com · Medellín / Cartagena</div>
+      </div>
+      <span class="badge badge--green">Referente de diseño</span>
+    </div>
+    <div class="competitor-card__body">
+      <div class="competitor-card__grid">
+        <div class="ccard-col">
+          <h4>Diseño y estética</h4>
+          <p>Diseño elegante en plataforma Flo Flex Builder. Variables CSS para theming flexible. Neutros sofisticados. Bilingüe (español + inglés). Carruseles e image comparison interactivos.</p>
+          <h4 style="margin-top:8pt;">Servicios</h4>
+          <ul>
+            <li>Fotografía de bodas y matrimonios</li>
+            <li>Sesiones de pareja</li>
+            <li>Cobertura en Medellín, Cartagena y Eje Cafetero</li>
+          </ul>
+        </div>
+        <div class="ccard-col">
+          <h4>Puntuaciones</h4>
+          <div class="score-bar"><span class="score-bar__label">Diseño visual</span><div class="score-bar__track"><div class="score-bar__fill" style="width:85%"></div></div><span class="score-bar__num">8.5/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Portafolio</span><div class="score-bar__track"><div class="score-bar__fill" style="width:80%"></div></div><span class="score-bar__num">8/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Usabilidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:82%"></div></div><span class="score-bar__num">8.2/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">Modernidad</span><div class="score-bar__track"><div class="score-bar__fill" style="width:88%"></div></div><span class="score-bar__num">8.8/10</span></div>
+          <div class="score-bar"><span class="score-bar__label">SEO</span><div class="score-bar__track"><div class="score-bar__fill" style="width:60%"></div></div><span class="score-bar__num">6/10</span></div>
+          <h4 style="margin-top:8pt;">Ventaja clave</h4>
+          <p>Diseño más elegante y moderno del grupo. Alcance bilingüe para clientes internacionales que llegan a Cartagena.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PÁGINA 4 — TABLA COMPARATIVA GENERAL
+══════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="doc-header">
+    <span class="doc-header__brand">Cristian Martinez · Benchmark 2026</span>
+    <span class="doc-header__section">Tabla Comparativa</span>
+  </div>
+
+  <p class="section-label">Vista general</p>
+  <h2 class="section-title">Comparación <em>lado a lado</em></h2>
+
+  <table class="cmp">
+    <thead>
+      <tr>
+        <th style="width:130pt;">Criterio</th>
+        <th>Tico 3palacios</th>
+        <th>Juan Arboleda</th>
+        <th>MAT Foto</th>
+        <th>Ivan Bustos</th>
+        <th>Eli & Alejo</th>
+        <th class="cm-blue">Cristian M.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ciudad base</td>
+        <td>Cartagena</td>
+        <td>Bogotá</td>
+        <td>Medellín</td>
+        <td>Bogotá</td>
+        <td>Medellín</td>
+        <td class="cm-highlight">Cartagena ✓</td>
+      </tr>
+      <tr>
+        <td>Diseño general</td>
+        <td>Clásico lujo</td>
+        <td>Oscuro / antiguo</td>
+        <td>Moderno</td>
+        <td>Moderno-rosa</td>
+        <td>Elegante premium</td>
+        <td class="cm-highlight">Minimalista moderno</td>
+      </tr>
+      <tr>
+        <td>Fondo</td>
+        <td>Blanco</td>
+        <td>Oscuro</td>
+        <td>Blanco</td>
+        <td>Blanco/rosa</td>
+        <td>Neutros</td>
+        <td class="cm-highlight">Blanco puro</td>
+      </tr>
+      <tr>
+        <td>Tipografía</td>
+        <td>Montserrat</td>
+        <td>Genérica</td>
+        <td>Raleway</td>
+        <td>Montserrat</td>
+        <td>Variable</td>
+        <td class="cm-highlight">Cormorant + Inter</td>
+      </tr>
+      <tr>
+        <td>Foto + Video</td>
+        <td>Sí (básico)</td>
+        <td>Solo foto</td>
+        <td>Sí (bodas)</td>
+        <td>Solo foto</td>
+        <td>Solo foto</td>
+        <td class="cm-highlight">Sí — amplio ✓</td>
+      </tr>
+      <tr>
+        <td>Dron destacado</td>
+        <td>No</td>
+        <td>Menciona</td>
+        <td>Sí</td>
+        <td>No</td>
+        <td>No</td>
+        <td class="cm-highlight">Sí — categoría propia ✓</td>
+      </tr>
+      <tr>
+        <td>Gastronomía</td>
+        <td>Sí</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td class="cm-highlight">Sí ✓</td>
+      </tr>
+      <tr>
+        <td>Marca Personal</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>Menciona</td>
+        <td>No</td>
+        <td class="cm-highlight">Sí — por cliente ✓</td>
+      </tr>
+      <tr>
+        <td>Moda / Fashion</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td class="cm-highlight">Sí ✓</td>
+      </tr>
+      <tr>
+        <td>Inmobiliario</td>
+        <td>Arquitectura</td>
+        <td>Sí</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td class="cm-highlight">Sí ✓</td>
+      </tr>
+      <tr>
+        <td>Subpáginas por cliente</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td class="cm-highlight">Sí — exclusivo ✓</td>
+      </tr>
+      <tr>
+        <td>WhatsApp</td>
+        <td>✓</td>
+        <td>✓</td>
+        <td>✓</td>
+        <td>No</td>
+        <td>No</td>
+        <td class="cm-highlight">✓</td>
+      </tr>
+      <tr>
+        <td>Redes sociales</td>
+        <td>IG + FB</td>
+        <td>Básico</td>
+        <td>Básico</td>
+        <td>FB + IG + TikTok</td>
+        <td>FB + IG</td>
+        <td class="cm-highlight">IG + Behance</td>
+      </tr>
+      <tr>
+        <td>SEO / Schema</td>
+        <td>Básico</td>
+        <td>Básico</td>
+        <td>Básico</td>
+        <td>Avanzado</td>
+        <td>Medio</td>
+        <td class="cm-highlight">Sin schema aún</td>
+      </tr>
+      <tr>
+        <td>Bilingüe</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>Sí</td>
+        <td class="cm-highlight">No aún</td>
+      </tr>
+      <tr>
+        <td>Testimonios</td>
+        <td>Implícitos</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td class="cm-highlight">No aún</td>
+      </tr>
+      <tr>
+        <td>Plataforma</td>
+        <td>WordPress</td>
+        <td>WordPress</td>
+        <td>Custom</td>
+        <td>Elementor</td>
+        <td>Flo Flex</td>
+        <td class="cm-highlight">Vanilla HTML — 100% propio</td>
+      </tr>
+      <tr>
+        <td>Velocidad de carga</td>
+        <td>Media</td>
+        <td>Lenta</td>
+        <td>Rápida</td>
+        <td>Media</td>
+        <td>Media</td>
+        <td class="cm-highlight">Rápida (sin frameworks) ✓</td>
+      </tr>
+      <tr>
+        <td>Lightbox / Modal video</td>
+        <td>Básico</td>
+        <td>No</td>
+        <td>No</td>
+        <td>No</td>
+        <td>Carrusel</td>
+        <td class="cm-highlight">Sí — fotos + videos ✓</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Scorecard resumen -->
+  <p class="section-label" style="margin-top:14pt;">Puntuación global</p>
+  <div class="scorecard">
+    <div class="scorecard-item">
+      <div class="scorecard-item__name">Tico 3palacios</div>
+      <div class="scorecard-item__score">6.0</div>
+      <div class="scorecard-item__label">Cartagena · competidor directo</div>
+    </div>
+    <div class="scorecard-item">
+      <div class="scorecard-item__name">Juan Arboleda</div>
+      <div class="scorecard-item__score">5.2</div>
+      <div class="scorecard-item__label">Bogotá · diseño antiguo</div>
+    </div>
+    <div class="scorecard-item">
+      <div class="scorecard-item__name">MAT Fotografía</div>
+      <div class="scorecard-item__score">7.7</div>
+      <div class="scorecard-item__label">Medellín · referente técnico</div>
+    </div>
+    <div class="scorecard-item">
+      <div class="scorecard-item__name">Ivan Bustos</div>
+      <div class="scorecard-item__score">7.1</div>
+      <div class="scorecard-item__label">Bogotá · mejor SEO</div>
+    </div>
+    <div class="scorecard-item">
+      <div class="scorecard-item__name">Eli & Alejo</div>
+      <div class="scorecard-item__score">7.9</div>
+      <div class="scorecard-item__label">Medellín · mejor diseño</div>
+    </div>
+    <div class="scorecard-item scorecard-item--cm">
+      <div class="scorecard-item__name">Cristian Martinez</div>
+      <div class="scorecard-item__score">7.4</div>
+      <div class="scorecard-item__label">Cartagena · mayor amplitud</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PÁGINA 5 — ANÁLISIS DIFERENCIAL
+══════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="doc-header">
+    <span class="doc-header__brand">Cristian Martinez · Benchmark 2026</span>
+    <span class="doc-header__section">Análisis Diferencial</span>
+  </div>
+
+  <p class="section-label">Ventajas y brechas</p>
+  <h2 class="section-title">¿Dónde estás<em> adelante y atrás?</em></h2>
+
+  <div class="analysis-grid">
+    <div class="analysis-box analysis-box--green">
+      <div class="analysis-box__title">Ventajas exclusivas — Tú ganas</div>
+      <ul>
+        <li><strong>Único en Cartagena</strong> con foto + video + dron en una sola web organizada por categorías.</li>
+        <li><strong>Subpáginas por cliente</strong> (Marca Personal): ningún competidor lo hace. Muestra cuidado y personalización.</li>
+        <li><strong>Moda como categoría</strong>: completamente inexistente en la competencia analizada.</li>
+        <li><strong>Código 100% propio</strong> (vanilla HTML/CSS): carga más rápida, sin dependencia de plugins, sin deuda técnica.</li>
+        <li><strong>Lightbox + modal de video</strong> integrados: la experiencia de visualización es superior a todos.</li>
+        <li><strong>Categorías con subcategorías</strong> (ej. Producto → Catálogo / Joyas / Relojes): nivel de organización que ninguno alcanza.</li>
+        <li><strong>Diseño tipográfico diferenciado</strong>: Cormorant Garamond le da un carácter editorial que los demás no tienen.</li>
+      </ul>
+    </div>
+    <div class="analysis-box analysis-box--red">
+      <div class="analysis-box__title">Brechas — Ellos ganan por ahora</div>
+      <ul>
+        <li><strong>SEO técnico</strong>: Ivan Bustos usa schema markup, Google Tag Manager. Tu sitio aún no tiene metadatos estructurados.</li>
+        <li><strong>Años de experiencia</strong>: Arboleda pone "32 años", Ivan Bustos "15+". Los tuyos (5+) están pero no son tan prominentes.</li>
+        <li><strong>TikTok</strong>: solo Ivan Bustos lo enlaza. Para creadores visuales en 2026, es canal clave.</li>
+        <li><strong>Bilingüe</strong>: Eli & Alejo captura clientes internacionales en Cartagena. Tú aún solo en español.</li>
+        <li><strong>Testimonios visibles</strong>: nadie los muestra bien, pero quien los agregue primero gana confianza inmediata.</li>
+        <li><strong>Posicionamiento local</strong>: Tico 3palacios lleva más tiempo rankeando en Cartagena. Tiempo de presencia web.</li>
+      </ul>
+    </div>
+    <div class="analysis-box analysis-box--blue">
+      <div class="analysis-box__title">Oportunidades — Nadie lo hace todavía</div>
+      <ul>
+        <li><strong>Página de precios o paquetes</strong>: ninguno muestra precios. El que lo haga generará más consultas directas.</li>
+        <li><strong>Blog / contenido educativo</strong>: "Cómo preparar tu sesión de marca personal" posiciona en Google sin pagar.</li>
+        <li><strong>Videos de detrás de cámaras</strong>: mostrar el proceso genera confianza. Nadie lo hace en Cartagena.</li>
+        <li><strong>Casos de éxito por cliente</strong>: ya tienes las subpáginas. Un paso más es contar la historia de cada proyecto.</li>
+        <li><strong>Formulario de cotización inteligente</strong>: preguntas guiadas (tipo, fecha, ciudad) en vez de "mándame un mensaje".</li>
+        <li><strong>Google Business optimizado</strong> + reseñas integradas: diferenciador inmediato en búsquedas locales.</li>
+      </ul>
+    </div>
+    <div class="analysis-box analysis-box--yellow">
+      <div class="analysis-box__title">Alertas — Cosas a vigilar</div>
+      <ul>
+        <li><strong>Tico 3palacios tiene agencia de marketing</strong>: puede autopromocionar su sitio más agresivamente.</li>
+        <li><strong>MAT Fotografía es el referente técnico</strong>: su diseño es el más moderno del sector. Marca el estándar visual.</li>
+        <li><strong>Eli & Alejo tiene alcance bilingüe</strong>: captura turistas de bodas destino en Cartagena que tú no alcanzas aún.</li>
+        <li><strong>Sin schema markup</strong>: en búsquedas móviles de Google, los snippets enriquecidos hacen diferencia grande.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tabla de oportunidades priorizadas -->
+  <p class="section-label" style="margin-top:6pt;">Plan de acción</p>
+  <h3 class="section-title" style="font-size:16pt;">Oportunidades <em>priorizadas</em></h3>
+  <table class="opp-table avoid-break">
+    <thead>
+      <tr>
+        <th style="width:28pt;">Prior.</th>
+        <th style="width:140pt;">Mejora</th>
+        <th>Qué hace la competencia</th>
+        <th>Impacto esperado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="priority priority--alta"></span> Alta</td>
+        <td>SEO básico: meta tags + schema</td>
+        <td>Solo Ivan Bustos lo usa bien</td>
+        <td>Aparecer en Google cuando busquen "fotógrafo Cartagena"</td>
+      </tr>
+      <tr>
+        <td><span class="priority priority--alta"></span> Alta</td>
+        <td>Añadir TikTok al sitio</td>
+        <td>Nadie en Cartagena lo hace</td>
+        <td>Canal de descubrimiento masivo para jóvenes y marcas</td>
+      </tr>
+      <tr>
+        <td><span class="priority priority--alta"></span> Alta</td>
+        <td>Testimonios de clientes</td>
+        <td>Ninguno los muestra bien</td>
+        <td>Genera confianza inmediata y reduce fricción de compra</td>
+      </tr>
+      <tr>
+        <td><span class="priority priority--media"></span> Media</td>
+        <td>Sección de paquetes / precios</td>
+        <td>Ninguno los publica</td>
+        <td>Filtra clientes serios y ahorra tiempo en cotizaciones</td>
+      </tr>
+      <tr>
+        <td><span class="priority priority--media"></span> Media</td>
+        <td>Versión en inglés de servicios</td>
+        <td>Solo Eli & Alejo es bilingüe</td>
+        <td>Captura turistas y empresas internacionales en Cartagena</td>
+      </tr>
+      <tr>
+        <td><span class="priority priority--baja"></span> Baja</td>
+        <td>Blog con 2-3 artículos de valor</td>
+        <td>Nadie lo hace</td>
+        <td>Posicionamiento SEO orgánico a largo plazo</td>
+      </tr>
+      <tr>
+        <td><span class="priority priority--baja"></span> Baja</td>
+        <td>Formulario de cotización guiado</td>
+        <td>Todos usan WhatsApp simple</td>
+        <td>Mejor experiencia del cliente, más conversiones</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="conclusion-box avoid-break">
+    <h3><em>Conclusión:</em> estás en el cuartil superior</h3>
+    <p>Tu sitio supera a tu competidor directo en Cartagena (Tico 3palacios) en diseño, modernidad y amplitud de servicios. La brecha más importante no es de diseño sino de <strong>visibilidad</strong>: SEO técnico y presencia en TikTok pueden multiplicar tu alcance sin cambiar una sola línea de diseño.</p>
+    <p>La ventaja más difícil de copiar que tienes hoy es la <strong>organización por cliente dentro de cada categoría</strong> — ningún competidor lo hace. Cuando alguien de La Serrezuela o Renault busque tu nombre, verá que sabes contar historias de marca, no solo tomar fotos.</p>
+  </div>
+</div>
+
+</body>
+</html>

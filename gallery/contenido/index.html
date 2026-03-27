@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contenido Digital — Cristian Martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../gallery.css" />
+</head>
+<body>
+
+  <header class="gal-header">
+    <a class="gal-header__back" href="../../index.html#galeria">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      Galería
+    </a>
+    <span class="gal-header__title">Contenido Digital</span>
+    <a class="gal-header__home" href="../../index.html">CM</a>
+  </header>
+
+  <div class="gal-hero">
+    <p class="gal-hero__label">Video · Redes Sociales</p>
+    <h1 class="gal-hero__title"><em>Contenido</em><br>Digital</h1>
+    <p class="gal-hero__count">Reels, TikToks y contenido para redes — reemplazar con videos reales</p>
+  </div>
+
+  <div class="video-grid">
+
+    <div class="video-card"
+         data-video="https://www.youtube.com/watch?v=REEMPLAZAR"
+         data-type="youtube"
+         data-title="Contenido Digital 01">
+      <div class="video-card__thumb">
+        <div class="placeholder-img" style="aspect-ratio:9/16;"></div>
+        <div class="video-card__play-btn">
+          <div class="video-card__play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card__info">
+        <span class="video-card__cat">Reel · Instagram</span>
+        <p class="video-card__title">Contenido 01 — Reemplazar</p>
+        <span class="video-card__dur">0:30</span>
+      </div>
+    </div>
+
+    <div class="video-card"
+         data-video="https://www.youtube.com/watch?v=REEMPLAZAR"
+         data-type="youtube"
+         data-title="Contenido Digital 02">
+      <div class="video-card__thumb">
+        <div class="placeholder-img" style="aspect-ratio:9/16;"></div>
+        <div class="video-card__play-btn">
+          <div class="video-card__play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card__info">
+        <span class="video-card__cat">TikTok</span>
+        <p class="video-card__title">Contenido 02 — Reemplazar</p>
+        <span class="video-card__dur">0:45</span>
+      </div>
+    </div>
+
+    <div class="video-card"
+         data-video="https://www.youtube.com/watch?v=REEMPLAZAR"
+         data-type="youtube"
+         data-title="Contenido Digital 03">
+      <div class="video-card__thumb">
+        <div class="placeholder-img" style="aspect-ratio:9/16;"></div>
+        <div class="video-card__play-btn">
+          <div class="video-card__play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card__info">
+        <span class="video-card__cat">Reel · Instagram</span>
+        <p class="video-card__title">Contenido 03 — Reemplazar</p>
+        <span class="video-card__dur">0:30</span>
+      </div>
+    </div>
+
+    <div class="video-card"
+         data-video="https://www.youtube.com/watch?v=REEMPLAZAR"
+         data-type="youtube"
+         data-title="Contenido Digital 04">
+      <div class="video-card__thumb">
+        <div class="placeholder-img" style="aspect-ratio:9/16;"></div>
+        <div class="video-card__play-btn">
+          <div class="video-card__play-icon">▶</div>
+        </div>
+      </div>
+      <div class="video-card__info">
+        <span class="video-card__cat">TikTok</span>
+        <p class="video-card__title">Contenido 04 — Reemplazar</p>
+        <span class="video-card__dur">1:00</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="gal-footer">
+    <p>© <span id="year"></span> Cristian Martinez · <a href="../../index.html" style="color:var(--accent);">Volver al inicio</a></p>
+  </footer>
+
+  <script src="../gallery.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initVideoModal();
+    });
+  </script>
+</body>
+</html>

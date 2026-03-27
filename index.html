@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cristian Martinez | Filmmaker & Fotógrafo</title>
+  <meta name="description" content="Filmmaker y fotógrafo de Cartagena, Colombia. Cristian Martinez — trabajo con marcas como Renault, Adidas, Toyota y más." />
+  <meta property="og:title" content="Cristian Martinez | Filmmaker & Fotógrafo" />
+  <meta property="og:description" content="Cuento historias a través del lente." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header" id="header">
+    <a class="brand" href="#inicio">CM</a>
+    <nav class="nav" id="nav">
+      <a class="nav__link" href="#portafolio">Portafolio</a>
+      <a class="nav__link" href="#galeria">Galería</a>
+      <a class="nav__link" href="#sobre-mi">Sobre mí</a>
+      <a class="nav__link" href="#faq">FAQ</a>
+      <a class="nav__link nav__link--cta" href="#contacto">Contacto</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="inicio" class="hero">
+    <div class="hero__bg">
+      <img src="hero.jpg" alt="Cristian Martinez — Filmmaker" style="width:100%;height:100%;object-fit:cover;object-position:75% 15%;">
+      <div class="hero__overlay"></div>
+    </div>
+    <!-- Textura de grano cinematográfico -->
+    <div class="hero__grain"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow reveal">Cartagena, Colombia · Filmmaker · Fotógrafo</p>
+      <h1 class="hero__title">
+        <span class="hero__title--line reveal">Cristian</span>
+        <span class="hero__title--line reveal delay-1">Martinez</span>
+      </h1>
+      <p class="hero__sub reveal delay-2">Cuento historias a través del lente.</p>
+      <div class="hero__cta reveal delay-3">
+        <a class="btn btn--primary" href="#portafolio">Ver portafolio</a>
+        <a class="btn btn--ghost" href="#contacto">Trabajemos juntos</a>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#portafolio" aria-label="Bajar">
+      <span class="scroll-hint__line"></span>
+    </a>
+  </section>
+
+  <!-- ═══ PORTAFOLIO DESTACADO ═══ -->
+  <section id="portafolio" class="section">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__label">Trabajo</p>
+        <h2 class="section__title">Proyectos destacados</h2>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- Reemplazar href con links reales de Behance -->
+        <a class="portfolio-card reveal" href="gallery/gastronomia/index.html">
+          <div class="portfolio-card__img">
+            <img src="portafolio/Gastronomia/Grupo M/_DSC1780.jpg" alt="Gastronomía" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__cat">Gastronomía</span>
+              <span class="portfolio-card__arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="portfolio-card reveal" href="gallery/marca-personal/index.html">
+          <div class="portfolio-card__img">
+            <img src="gallery/thumbs/marca-personal-cover.jpg" alt="Marca Personal" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__cat">Marca Personal</span>
+              <span class="portfolio-card__arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="portfolio-card reveal" href="gallery/inmobiliario/index.html">
+          <div class="portfolio-card__img">
+            <img src="portafolio/Inmoviliario/Fotos/_DSC5565-HDR.jpg" alt="Inmobiliario" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__cat">Inmobiliario</span>
+              <span class="portfolio-card__arrow">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="portfolio-card reveal" href="gallery/dron/index.html">
+          <div class="portfolio-card__img">
+            <img src="gallery/thumbs/dron1.jpg" alt="Dron" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+            <div class="portfolio-card__overlay">
+              <span class="portfolio-card__cat">Tomas de Dron</span>
+              <span class="portfolio-card__arrow">↗</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="section__footer reveal">
+        <a class="btn btn--ghost" href="https://www.behance.net/munisaproducc" target="_blank" rel="noopener">
+          Ver todo en Behance ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALERÍA POR CATEGORÍAS ═══ -->
+  <section id="galeria" class="section section--alt">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__label">Galería</p>
+        <h2 class="section__title">Explorar por categoría</h2>
+      </div>
+
+      <!-- Tabs Foto / Video -->
+      <div class="gallery-tabs reveal">
+        <button class="tab active" data-tab="foto">Fotografía</button>
+        <button class="tab" data-tab="video">Video</button>
+      </div>
+
+      <!-- Categorías de FOTOGRAFÍA -->
+      <div class="gallery-categories" id="cat-foto">
+        <a class="cat-card reveal" href="gallery/gastronomia/index.html">
+          <div class="cat-card__img">
+            <img src="portafolio/Gastronomia/Grupo M/_DSC1780.jpg" alt="Fotografía Gastronómica" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="cat-card__overlay">
+            <span class="cat-card__title">Gastronomía</span>
+            <span class="cat-card__cta">Ver galería →</span>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="gallery/producto/index.html">
+          <div class="cat-card__img">
+            <img src="portafolio/Foto Producto/Catalogo productos/_DSC6657.jpg" alt="Fotografía de Producto" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="cat-card__overlay">
+            <span class="cat-card__title">Foto de Producto</span>
+            <span class="cat-card__cta">Ver galería →</span>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="gallery/inmobiliario/index.html">
+          <div class="cat-card__img">
+            <img src="portafolio/Inmoviliario/Fotos/_DSC5413-HDR.jpg" alt="Fotografía Inmobiliaria" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="cat-card__overlay">
+            <span class="cat-card__title">Inmobiliario</span>
+            <span class="cat-card__cta">Ver galería →</span>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="gallery/marca-personal/index.html">
+          <div class="cat-card__img">
+            <img src="gallery/thumbs/amanda-cover.jpg" alt="Marca Personal" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+          </div>
+          <div class="cat-card__overlay">
+            <span class="cat-card__title">Marca Personal</span>
+            <span class="cat-card__cta">Ver galería →</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Categorías de VIDEO -->
+      <div class="gallery-categories hidden" id="cat-video">
+        <a class="cat-card reveal" href="gallery/gastronomia-video/index.html">
+          <div class="cat-card__img">
+            <img src="gallery/thumbs/carnes.jpg" alt="Videos Gastronomía" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="cat-card__overlay">
+            <div class="cat-card__play">▶</div>
+            <span class="cat-card__title">Videos Gastronomía</span>
+            <span class="cat-card__cta">Ver videos →</span>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="gallery/eventos/index.html">
+          <div class="cat-card__img">
+            <img src="gallery/thumbs/juan-valdez.jpg" alt="Cubrimiento de Eventos" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="cat-card__overlay">
+            <div class="cat-card__play">▶</div>
+            <span class="cat-card__title">Cubrimiento de Eventos</span>
+            <span class="cat-card__cta">Ver videos →</span>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="gallery/moda/index.html">
+          <div class="cat-card__img">
+            <img src="gallery/thumbs/moda1.jpg" alt="Moda" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="cat-card__overlay">
+            <div class="cat-card__play">▶</div>
+            <span class="cat-card__title">Moda</span>
+            <span class="cat-card__cta">Ver videos →</span>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="gallery/inmobiliario/index.html">
+          <div class="cat-card__img">
+            <img src="gallery/thumbs/inmo-video1.jpg" alt="Inmobiliario" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="cat-card__overlay">
+            <div class="cat-card__play">▶</div>
+            <span class="cat-card__title">Inmobiliario</span>
+            <span class="cat-card__cta">Ver videos →</span>
+          </div>
+        </a>
+
+        <a class="cat-card reveal" href="gallery/dron/index.html">
+          <div class="cat-card__img">
+            <img src="gallery/thumbs/dron1.jpg" alt="Tomas de Dron" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="cat-card__overlay">
+            <div class="cat-card__play">▶</div>
+            <span class="cat-card__title">Tomas de Dron</span>
+            <span class="cat-card__cta">Ver videos →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SOBRE MÍ ═══ -->
+  <section id="sobre-mi" class="section">
+    <div class="container container--about">
+      <div class="about__photo reveal">
+        <img src="foto-cristian.jpg" alt="Cristian Martinez" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+      </div>
+      <div class="about__content">
+        <p class="section__label reveal">Sobre mí</p>
+        <h2 class="section__title reveal">Hola, soy<br>Cristian Martinez</h2>
+        <p class="about__text reveal">
+          Soy un Filmmaker y fotógrafo de Cartagena, Colombia, con más de 5 años de experiencia
+          creando contenido visual para marcas y empresas. Mi estilo es limpio y detallista.
+        </p>
+        <p class="about__text reveal">
+          He colaborado con marcas como <strong>Renault, Toyota, Adidas, Carolina Herrera y Vélez</strong>,
+          así como centros comerciales como La Serrezuela y Mall Plaza.
+        </p>
+        <div class="about__stats reveal">
+          <div class="stat">
+            <strong class="stat__num">5+</strong>
+            <span class="stat__label">Años de experiencia</span>
+          </div>
+          <div class="stat">
+            <strong class="stat__num">10+</strong>
+            <span class="stat__label">Marcas</span>
+          </div>
+          <div class="stat">
+            <strong class="stat__num">100%</strong>
+            <span class="stat__label">Compromiso</span>
+          </div>
+        </div>
+        <div class="about__links reveal">
+          <a class="btn btn--primary" href="https://www.behance.net/munisaproducc" target="_blank" rel="noopener">
+            Ver en Behance ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section id="faq" class="section section--alt">
+    <div class="container--narrow container--centered">
+      <div class="section__header reveal">
+        <p class="section__label">FAQ</p>
+        <h2 class="section__title">Preguntas frecuentes</h2>
+      </div>
+
+      <div class="faq-list">
+
+        <div class="faq-item reveal">
+          <button class="faq-item__q">
+            ¿Con qué tipo de proyectos trabajas?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>Trabajo con videos corporativos, contenido para redes sociales, fotografía gastronómica y de producto. Me adapto al tipo de proyecto y necesidades de cada cliente.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-item__q">
+            ¿Cuánto tarda un proyecto?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>Depende del alcance. Una sesión fotográfica entrega en 5–7 días. Un video corto puede tomar 1–2 semanas desde la grabación hasta la entrega final. Los proyectos más grandes los definimos en el brief inicial.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-item__q">
+            ¿Trabajas fuera de Colombia?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>Sí. Trabajo de forma remota para proyectos de postproducción y también me desplazo para rodajes o sesiones que lo requieran. Hablemos y encontramos la mejor forma.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-item__q">
+            ¿Qué equipo usas?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>Cámara Sony A7 IV con lentes como el Sigma 28-70mm f/2.8, y dron DJI Air 3S para tomas aéreas. Edito video en DaVinci Resolve y fotografía en Lightroom.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-item__q">
+            ¿Cómo empezamos?
+            <span class="faq-item__icon">+</span>
+          </button>
+          <div class="faq-item__a">
+            <p>Escríbeme por WhatsApp o email con una breve descripción de tu proyecto. Te respondo en menos de 24 horas y agendamos una llamada sin compromiso para hablar sobre lo que necesitas.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACTO ═══ -->
+  <section id="contacto" class="section section--contact">
+    <div class="container--narrow container--centered">
+      <div class="section__header reveal">
+        <p class="section__label">Contacto</p>
+        <h2 class="section__title">Trabajemos juntos</h2>
+        <p class="contact__sub reveal">¿Tienes un proyecto en mente? Escríbeme.</p>
+      </div>
+
+      <div class="contact-links reveal">
+        <a class="contact-link" href="https://wa.me/573012027711" target="_blank" rel="noopener">
+          <span class="contact-link__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.858L.057 23.5l5.797-1.52A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.655-.493-5.187-1.355l-.372-.22-3.44.902.919-3.352-.242-.386A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          </span>
+          <div>
+            <strong>WhatsApp</strong>
+            <span>+57 301 202 7711</span>
+          </div>
+          <span class="contact-link__arrow">↗</span>
+        </a>
+
+        <a class="contact-link" href="mailto:filmmakercristian@gmail.com">
+          <span class="contact-link__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </span>
+          <div>
+            <strong>Email</strong>
+            <span>filmmakercristian@gmail.com</span>
+          </div>
+          <span class="contact-link__arrow">↗</span>
+        </a>
+
+        <a class="contact-link" href="https://instagram.com/crmartinez_20" target="_blank" rel="noopener">
+          <span class="contact-link__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+          </span>
+          <div>
+            <strong>Instagram</strong>
+            <span>@crmartinez_20</span>
+          </div>
+          <span class="contact-link__arrow">↗</span>
+        </a>
+
+        <a class="contact-link" href="https://www.behance.net/munisaproducc" target="_blank" rel="noopener">
+          <span class="contact-link__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.692 5.466-5.692 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.2.836 1.801 2.101 1.801.73 0 1.359-.415 1.552-1h3.103zm-7.44-3.16H20.1c-.135-1.325-.768-1.976-1.785-1.976-1.125 0-1.781.72-1.029 1.976zM6.714 9.553C7.71 9.11 8.193 8.343 8.193 7.296c0-2.218-1.602-3.296-4.022-3.296H0v13h4.396c2.555 0 4.478-1.298 4.478-3.808 0-1.362-.638-2.41-2.16-3.14zM2.498 5.94h1.391c.957 0 1.637.454 1.637 1.443 0 .99-.68 1.492-1.637 1.492H2.498V5.94zm1.565 8.12H2.498v-3.2h1.565c1.035 0 1.762.49 1.762 1.6 0 1.11-.727 1.6-1.762 1.6z"/></svg>
+          </span>
+          <div>
+            <strong>Behance</strong>
+            <span>munisaproducc</span>
+          </div>
+          <span class="contact-link__arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <p>© <span id="year"></span> Cristian Martinez — Todos los derechos reservados</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

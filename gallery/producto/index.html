@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Foto de Producto — Cristian Martinez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../gallery.css" />
+  <style>
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      padding: 40px 24px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .client-card {
+      position: relative;
+      aspect-ratio: 2/3;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+    .client-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.5s ease;
+    }
+    .client-card:hover img { transform: scale(1.04); }
+    .client-card__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top,
+        rgba(0,0,0,0.75) 0%,
+        rgba(0,0,0,0.2) 40%,
+        transparent 70%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px 22px;
+      gap: 4px;
+      transition: background 0.3s ease;
+    }
+    .client-card:hover .client-card__overlay {
+      background: linear-gradient(to top,
+        rgba(0,0,0,0.88) 0%,
+        rgba(0,0,0,0.4) 50%,
+        rgba(0,0,0,0.1) 80%,
+        transparent 100%
+      );
+    }
+    .client-card__label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      font-weight: 500;
+    }
+    .client-card__name {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.2;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    }
+    .client-card__arrow {
+      font-size: 1.2rem;
+      color: #ffffff;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      margin-top: 4px;
+    }
+    .client-card:hover .client-card__arrow { opacity: 1; transform: translateX(0); }
+
+    @media (max-width: 600px) {
+      .client-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 24px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gal-header">
+    <a class="gal-header__back" href="../../index.html#galeria">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+      Galería
+    </a>
+    <span class="gal-header__title">Foto de Producto</span>
+    <a class="gal-header__home" href="../../index.html">CM</a>
+  </header>
+
+  <div class="gal-hero">
+    <p class="gal-hero__label">Fotografía · Producto</p>
+    <h1 class="gal-hero__title"><em>Foto de</em><br>Producto</h1>
+    <p class="gal-hero__count">Catálogo · Dulce · Joyas · Relojes</p>
+  </div>
+
+  <div class="client-grid">
+    <a class="client-card" href="catalogo/index.html">
+      <img src="../thumbs/catalogo-cover.jpg" alt="Catálogo de Productos">
+      <div class="client-card__overlay">
+        <span class="client-card__label">Fotografía</span>
+        <span class="client-card__name">Catálogo</span>
+        <span class="client-card__arrow">→</span>
+      </div>
+    </a>
+    <a class="client-card" href="dulce/index.html">
+      <img src="../thumbs/dulce-cover.jpg" alt="Dulce">
+      <div class="client-card__overlay">
+        <span class="client-card__label">Fotografía</span>
+        <span class="client-card__name">Dulce</span>
+        <span class="client-card__arrow">→</span>
+      </div>
+    </a>
+    <a class="client-card" href="joyas/index.html">
+      <img src="../thumbs/joyas-cover.jpg" alt="Joyas">
+      <div class="client-card__overlay">
+        <span class="client-card__label">Fotografía</span>
+        <span class="client-card__name">Joyas</span>
+        <span class="client-card__arrow">→</span>
+      </div>
+    </a>
+    <a class="client-card" href="relojes/index.html">
+      <img src="../thumbs/relojes-cover.jpg" alt="Relojes">
+      <div class="client-card__overlay">
+        <span class="client-card__label">Fotografía</span>
+        <span class="client-card__name">Relojes</span>
+        <span class="client-card__arrow">→</span>
+      </div>
+    </a>
+  </div>
+
+  <footer class="gal-footer">
+    <p>© <span id="year"></span> Cristian Martinez · <a href="../../index.html" style="color:var(--accent);">Volver al inicio</a></p>
+  </footer>
+  <script src="../gallery.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => { initReveal(); initYear(); });</script>
+</body>
+</html>
